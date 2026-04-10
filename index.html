@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Portal Matemática em Quadrinhos | 1º Ano EM • 1º Bimestre | Prof. Anderson Daniel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', 'Segoe UI', 'Poppins', cursive, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .portal-wrapper {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* cabeçalho estilo HQ */
+        .math-header {
+            background: linear-gradient(135deg, #2b6e9e, #1e4a6e);
+            border-radius: 30px 30px 0 0;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 5px solid #f4c542;
+            box-shadow: 0 8px 0 #0e3a5a;
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 #0e3a5a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-area p {
+            font-size: 0.7rem;
+            color: #ffecb3;
+            font-weight: bold;
+        }
+
+        .bimestre-badge {
+            background: #f4c542;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #1e4a6e;
+            box-shadow: inset 0 -2px 0 #b25d1a;
+            font-size: 0.9rem;
+        }
+
+        .comic-content {
+            background: #fffaf2;
+            border-radius: 0 0 30px 30px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .welcome-bubble {
+            background: #fef7e8;
+            border-radius: 40px;
+            padding: 20px 30px;
+            margin-bottom: 35px;
+            border: 3px solid #f4c542;
+            position: relative;
+            text-align: center;
+            box-shadow: 6px 6px 0 rgba(0,0,0,0.05);
+        }
+
+        .welcome-bubble:before {
+            content: "📘";
+            font-size: 2rem;
+            position: absolute;
+            left: -15px;
+            top: -20px;
+            background: #fffaf2;
+            padding: 0 10px;
+            border-radius: 50%;
+        }
+
+        .welcome-bubble h2 {
+            color: #1e4a6e;
+            margin-bottom: 8px;
+        }
+
+        .welcome-bubble p {
+            color: #2c3e2a;
+            font-size: 1.1rem;
+        }
+
+        /* grade dos capítulos */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+            margin: 30px 0 20px;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 35px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid #e6d5b8;
+            box-shadow: 0 8px 0 #d9c7a3;
+        }
+
+        .module-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 0 #c4b28a;
+            border-color: #f4c542;
+        }
+
+        .card-header {
+            background: linear-gradient(120deg, #fdf8ed, #fff3e0);
+            padding: 20px 20px 12px;
+            border-bottom: 3px dashed #f4c542;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            background: #f4c54230;
+            width: 65px;
+            height: 65px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #f4c542;
+        }
+
+        .card-title {
+            flex: 1;
+        }
+
+        .card-title h3 {
+            font-size: 1.25rem;
+            color: #1e4a6e;
+            line-height: 1.2;
+        }
+
+        .card-title .unidade {
+            font-size: 0.7rem;
+            background: #ffecb3;
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #b25d1a;
+            margin-top: 5px;
+        }
+
+        .card-body {
+            padding: 20px;
+            background: #fffef8;
+        }
+
+        .card-body p {
+            color: #2c3e2a;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: #eef4ff;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #1e4a6e;
+        }
+
+        .btn-access {
+            background: #f4c542;
+            color: #2c3e2a;
+            border: none;
+            width: 100%;
+            padding: 12px 0;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.15s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 3px 0 #b25d1a;
+        }
+
+        .btn-access:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #b25d1a;
+        }
+
+        .btn-access:hover {
+            background: #ffd966;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #0f2a3a, #08202c);
+            border-radius: 20px;
+            text-align: center;
+            color: #ffecb3;
+            font-size: 0.9rem;
+            border-top: 3px solid #f4c542;
+        }
+
+        .footer a {
+            color: #f4c542;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .math-message {
+            font-style: italic;
+            margin-bottom: 12px;
+            color: #ffd966;
+        }
+
+        @media (max-width: 700px) {
+            .comic-content { padding: 20px; }
+            .modules-grid { gap: 20px; }
+            .card-header { flex-direction: column; text-align: center; }
+            .card-icon { width: 55px; height: 55px; font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="portal-wrapper">
+    <div class="math-header">
+        <div class="logo-area">
+            <h1><span>📚🧩🎲</span> MATEMÁTICA EM QUADRINHOS</h1>
+            <p>⚡ 1º Ano EM • 1º Bimestre: Conjuntos, Funções e muito mais! ⚡</p>
+        </div>
+        <div class="bimestre-badge">
+            🧭 BIMESTRE 1 • 6 CAPÍTULOS INTERATIVOS
+        </div>
+    </div>
+    <div class="comic-content">
+        <div class="welcome-bubble">
+            <h2>🧑‍🏫 Olá, matemático(a) em ação!</h2>
+            <p>Escolha um dos episódios abaixo e embarque no universo da Teoria dos Conjuntos, Classificação dos Números e Estudo das Funções.<br>
+            Cada capítulo é uma aventura em quadrinhos com teoria, diagramas e quiz. 🚀📐</p>
+        </div>
+
+        <div class="modules-grid">
+            <!-- 1EM.Mat.1Bim.u1.A linguagem dos conjuntos.1.html -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-icon">🧩📊</div>
+                    <div class="card-title">
+                        <h3>A linguagem dos conjuntos<br><span style="font-size:0.8rem;">Conceitos, operações e cardinalidade</span></h3>
+                        <div class="unidade">📘 UNIDADE 1 • PARTE 1</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>📖 <strong>Teoria dos Conjuntos:</strong> desde os conceitos primitivos (pertinência, inclusão) até diagramas de Venn, união, intersecção, diferença, complementar e princípio da inclusão-exclusão com 2 e 3 conjuntos.</p>
+                    <div class="card-tags">
+                        <span class="tag">🔢 Elementos</span>
+                        <span class="tag">🟡 Venn</span>
+                        <span class="tag">🧮 Cardinalidade</span>
+                        <span class="tag">🎯 24 desafios</span>
+                    </div>
+                    <button class="btn-access" data-href="1EM.Mat.1Bim.u1.A linguagem dos conjuntos.1.html">▶ ACESSAR CAPÍTULO ◀</button>
+                </div>
+            </div>
+
+            <!-- 1EM.Mat.1Bim.u1.A linguagem dos conjuntos.2.html -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-icon">🔢🌊</div>
+                    <div class="card-title">
+                        <h3>Classificação dos números</h3>
+                        <div class="unidade">📘 UNIDADE 1 • PARTE 2</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>📖 <strong>Conjuntos numéricos:</strong> Naturais (ℕ), Inteiros (ℤ), Racionais (ℚ), Irracionais (𝕀) e Reais (ℝ). Diagramas de inclusão, propriedades, representação na reta real e exercícios interativos.</p>
+                    <div class="card-tags">
+                        <span class="tag">🌱 ℕ</span>
+                        <span class="tag">🔁 ℤ</span>
+                        <span class="tag">🧮 ℚ</span>
+                        <span class="tag">📐 ℝ</span>
+                    </div>
+                    <button class="btn-access" data-href="1EM.Mat.1Bim.u1.A linguagem dos conjuntos.2.html">▶ ACESSAR CAPÍTULO ◀</button>
+                </div>
+            </div>
+
+            <!-- 1EM.Mat.1Bim.u2.Introdução ao estudo das funções.1.html -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-icon">📈🎯</div>
+                    <div class="card-title">
+                        <h3>Introdução ao estudo das funções</h3>
+                        <div class="unidade">📗 UNIDADE 2 • PARTE 1</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>📖 <strong>Definição formal de função:</strong> domínio, contradomínio, imagem, notação f: A→B. Relações binárias, condição de existência, função injetora, sobrejetora e bijetora com exemplos gráficos.</p>
+                    <div class="card-tags">
+                        <span class="tag">⚙️ Domínio</span>
+                        <span class="tag">📊 Imagem</span>
+                        <span class="tag">🔁 Injetora</span>
+                        <span class="tag">🌍 Sobrejetora</span>
+                    </div>
+                    <button class="btn-access" data-href="1EM.Mat.1Bim.u2.Introdução ao estudo das funções.1.html">▶ ACESSAR CAPÍTULO ◀</button>
+                </div>
+            </div>
+
+            <!-- 1EM.Mat.1Bim.u2.Introdução ao estudo das funções.2.html -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-icon">📈✏️</div>
+                    <div class="card-title">
+                        <h3>Construções gráficas e variação de uma função</h3>
+                        <div class="unidade">📗 UNIDADE 2 • PARTE 2</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>📖 <strong>Gráficos cartesianos:</strong> plano coordenado, estudo do sinal, crescimento, decrescimento, ponto de máximo/mínimo, funções lineares, quadráticas e suas representações visuais.</p>
+                    <div class="card-tags">
+                        <span class="tag">📉 Crescimento</span>
+                        <span class="tag">📈 Decrescimento</span>
+                        <span class="tag">📐 Parábola</span>
+                        <span class="tag">📌 Raízes</span>
+                    </div>
+                    <button class="btn-access" data-href="1EM.Mat.1Bim.u2.Introdução ao estudo das funções.2.html">▶ ACESSAR CAPÍTULO ◀</button>
+                </div>
+            </div>
+
+            <!-- 1EM.Mat.1Bim.u3.Complementos sobre a teoria geral das funções.1.html -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-icon">🧠🔁</div>
+                    <div class="card-title">
+                        <h3>Complementos sobre a teoria geral das funções</h3>
+                        <div class="unidade">📙 UNIDADE 3 • PARTE 1</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>📖 <strong>Funções compostas e operações:</strong> soma, diferença, produto e quociente de funções. Composição de funções (f∘g), propriedades e aplicações práticas em problemas matemáticos.</p>
+                    <div class="card-tags">
+                        <span class="tag">⚡ f∘g</span>
+                        <span class="tag">🧮 Soma de funções</span>
+                        <span class="tag">📐 Domínio composto</span>
+                    </div>
+                    <button class="btn-access" data-href="1EM.Mat.1Bim.u3.Complementos sobre a teoria geral das funções.1.html">▶ ACESSAR CAPÍTULO ◀</button>
+                </div>
+            </div>
+
+            <!-- 1EM.Mat.1Bim.u3.Complementos sobre a teoria geral das funções.2.html -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-icon">🔄🔁</div>
+                    <div class="card-title">
+                        <h3>Inversão de funções</h3>
+                        <div class="unidade">📙 UNIDADE 3 • PARTE 2</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>📖 <strong>Função inversa (f⁻¹):</strong> condição de bijetividade, obtenção algébrica da inversa, relação entre gráficos (simetria em relação à reta y=x). Exemplos e exercícios interativos.</p>
+                    <div class="card-tags">
+                        <span class="tag">🔄 f⁻¹</span>
+                        <span class="tag">📈 Simetria</span>
+                        <span class="tag">🎯 Bijetora</span>
+                        <span class="tag">📐 Domínio/Imagem</span>
+                    </div>
+                    <button class="btn-access" data-href="1EM.Mat.1Bim.u3.Complementos sobre a teoria geral das funções.2.html">▶ ACESSAR CAPÍTULO ◀</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #fff3e0; border-radius: 28px; padding: 18px; margin-top: 20px; text-align: center; border: 1px solid #f4c542;">
+            <span style="font-size: 1.5rem;">🎓</span> <strong>Dica do Professor Anderson:</strong> “Estude na ordem dos quadrinhos! Cada capítulo possui teoria visual, diagramas e um quiz para fixar. A matemática fica mais leve com histórias e desenhos!” 📘✨
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="math-message">
+            🧠 "A matemática não é sobre números, é sobre entender padrões e conexões. Explore cada conjunto, cada função e cada gráfico!" 🧠
+        </div>
+        <div class="prof-name">
+            👨‍🏫 <strong>Professor Anderson Daniel</strong> | ✉️ <a href="mailto:adaniel758@gmail.com">adaniel758@gmail.com</a> 👨‍🏫
+        </div>
+        <div style="font-size: 0.7rem; margin-top: 8px;">
+            📐 1º Ano Ensino Médio • 1º Bimestre • Conteúdo alinhado à BNCC (Conjuntos, Funções e Classificação Numérica) 📐
+        </div>
+    </div>
+</div>
+
+<script>
+    // Função para garantir a navegação correta para os arquivos .html
+    document.querySelectorAll('.btn-access').forEach(button => {
+        button.addEventListener('click', function(e) {
+            const href = this.getAttribute('data-href');
+            if(href) {
+                // Redireciona para o arquivo solicitado
+                window.location.href = href;
+            } else {
+                alert("Arquivo ainda não disponível, mas em breve estará no ar! 🚧");
+            }
+        });
+    });
+
+    // Adiciona um pequeno efeito de "quadrinho" ao carregar
+    console.log("Portal Matemática em Quadrinhos - 6 módulos interativos");
+</script>
+</body>
+</html>

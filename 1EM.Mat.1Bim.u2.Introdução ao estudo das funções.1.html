@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Matemática em Quadrinhos - Introdução às Funções | Prof. Anderson Daniel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', 'Segoe UI', 'Poppins', cursive, sans-serif;
+            background: linear-gradient(135deg, #1a2a4f, #0f1e3a);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .math-header {
+            background: linear-gradient(135deg, #3a6ea5, #2c5282);
+            border-radius: 30px 30px 0 0;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 5px solid #f9c74f;
+            box-shadow: 0 8px 0 #1e3a5f;
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 #1e3a5f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-area p {
+            font-size: 0.7rem;
+            color: #ffecb3;
+            font-weight: bold;
+        }
+
+        .math-stats {
+            display: flex;
+            gap: 20px;
+            background: #0f2a3a;
+            padding: 8px 20px;
+            border-radius: 60px;
+            border: 2px solid #f9c74f;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffd966;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: #ffecb3;
+        }
+
+        .comic-content {
+            background: #fffaf2;
+            border-radius: 0 0 30px 30px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .comic-panel {
+            background: #fef7e8;
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 3px solid #f9c74f;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .comic-panel::before {
+            content: "📈";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 2rem;
+            background: #fffaf2;
+            padding: 0 10px;
+        }
+
+        .character {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .character-avatar {
+            font-size: 4rem;
+            background: #f9c74f;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #e68a2e;
+            box-shadow: 4px 4px 0 #b25d1a;
+        }
+
+        .character-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #c96f0e;
+        }
+
+        .speech-bubble {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid #f9c74f;
+            position: relative;
+        }
+
+        .theory-box {
+            background: linear-gradient(135deg, #eef4ff, #e0e9fc);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 8px solid #f9c74f;
+        }
+
+        .theory-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #1e4a6e;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .formula-box {
+            background: #2b6e9e20;
+            padding: 12px;
+            border-radius: 15px;
+            font-family: monospace;
+            font-size: 1rem;
+            text-align: center;
+            margin: 10px 0;
+            border: 1px dashed #1e4a6e;
+        }
+
+        .graph-container {
+            text-align: center;
+            margin: 15px 0;
+            background: #fff;
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        svg.graph {
+            max-width: 100%;
+            height: auto;
+            background: #ffffff;
+            border-radius: 12px;
+        }
+        .set-badge {
+            background: #e6d5b8;
+            border-radius: 40px;
+            padding: 8px 18px;
+            display: inline-block;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .question-box {
+            background: #fff3e0;
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 10px solid #f9c74f;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c3e2a;
+        }
+
+        .options-comic {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-comic {
+            background: white;
+            border: 2px solid #e6d5b8;
+            border-radius: 60px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .option-comic:hover {
+            background: #fff3e0;
+            border-color: #f9c74f;
+            transform: translateX(10px);
+        }
+
+        .option-number {
+            background: #f9c74f;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .feedback-comic {
+            border-radius: 20px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-left: 8px solid;
+            font-weight: 500;
+        }
+
+        .feedback-comic.correct {
+            border-left-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .feedback-comic.incorrect {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .next-btn {
+            background: #f9c74f;
+            color: #2c3e2a;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 15px;
+            font-family: inherit;
+            box-shadow: 0 4px 0 #b25d1a;
+        }
+
+        .next-btn:active {
+            transform: translateY(2px);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-panel {
+            background: linear-gradient(135deg, #fff3e0, #ffe4c4);
+            border-radius: 40px;
+            padding: 35px;
+            margin: 20px 0;
+            border: 4px solid #f9c74f;
+            text-align: center;
+        }
+
+        .score-bar {
+            background: #f9c74f;
+            height: 30px;
+            border-radius: 25px;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #2c3e2a;
+        }
+
+        .restart-btn {
+            background: #1e4a6e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .summary-box {
+            background: #fef3e0;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .footer {
+            margin-top: 25px;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #0f2a3a, #08202c);
+            border-radius: 20px;
+            text-align: center;
+            color: #ffecb3;
+            font-size: 0.9rem;
+            border-top: 3px solid #f9c74f;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer a {
+            color: #f9c74f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer .math-message {
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #ffd966;
+        }
+
+        @media (max-width: 600px) {
+            .comic-content { padding: 15px; }
+            .character-avatar { width: 60px; height: 60px; font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-wrapper">
+    <div class="math-header">
+        <div class="logo-area">
+            <h1><span>📈📊🔢</span> MATEMÁTICA EM QUADRINHOS</h1>
+            <p>⚡ 1º Ano EM • 1º Bimestre: Introdução ao Estudo das Funções ⚡</p>
+        </div>
+        <div class="math-stats">
+            <div class="stat"><div class="stat-value" id="scoreValue">0</div><div class="stat-label">Acertos</div></div>
+            <div class="stat"><div class="stat-value" id="currentQ">1</div><div class="stat-label">/<span id="totalQ">24</span></div></div>
+        </div>
+    </div>
+    <div class="comic-content" id="gameContent"></div>
+    <div class="footer">
+        <div class="math-message">
+            📈 "Funções são como máquinas mágicas: para cada entrada, uma única saída! Elas modelam o mundo real!" 📈
+        </div>
+        <div class="prof-name">
+            👨‍🏫 <strong>Professor Anderson Daniel</strong> | ✉️ <a href="mailto:adaniel758@gmail.com">adaniel758@gmail.com</a> 👨‍🏫
+        </div>
+        <div style="font-size: 0.7rem; margin-top: 8px;">
+            📐 "O plano cartesiano é o palco onde as funções desenham suas histórias!" 📐
+        </div>
+    </div>
+</div>
+
+<script>
+    let score = 0, currentIndex = 0, answered = false, userAnswer = null;
+
+    // ==================== FUNÇÃO CORRIGIDA DO PLANO CARTESIANO COM QUADRANTES ====================
+    function cartesianPlane(points = [], drawFunction = null, showQuadrants = false, title = "") {
+        const width = 420, height = 420;
+        const margin = 50;
+        const xMin = -5, xMax = 5, yMin = -5, yMax = 5;
+        const scaleX = (width - 2*margin) / (xMax - xMin);
+        const scaleY = (height - 2*margin) / (yMax - yMin);
+        const toX = (x) => margin + (x - xMin) * scaleX;
+        // CORREÇÃO: y do SVG (0 no topo) para y matemático (0 embaixo)
+        const toY = (y) => height - margin - (y - yMin) * scaleY;
+        
+        let svg = `<svg class="graph" width="100%" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" style="background:#fef7e8; border-radius:12px;">`;
+        
+        // Eixos
+        svg += `<line x1="${margin}" y1="${toY(0)}" x2="${width-margin}" y2="${toY(0)}" stroke="#333" stroke-width="2"/>`;
+        svg += `<line x1="${toX(0)}" y1="${margin}" x2="${toX(0)}" y2="${height-margin}" stroke="#333" stroke-width="2"/>`;
+        
+        // Nome dos eixos
+        svg += `<text x="${width-margin+8}" y="${toY(0)+5}" font-size="13" font-weight="bold" fill="#333">x</text>`;
+        svg += `<text x="${toX(0)-12}" y="${margin-5}" font-size="13" font-weight="bold" fill="#333">y</text>`;
+        
+        // Marcas e números
+        for (let i = -5; i <= 5; i++) {
+            let x = toX(i);
+            let y = toY(i);
+            if (i !== 0) {
+                svg += `<line x1="${x}" y1="${toY(0)-4}" x2="${x}" y2="${toY(0)+4}" stroke="#666" stroke-width="1"/>`;
+                svg += `<text x="${x}" y="${toY(0)-8}" text-anchor="middle" font-size="10" fill="#555">${i}</text>`;
+                svg += `<line x1="${toX(0)-4}" y1="${y}" x2="${toX(0)+4}" y2="${y}" stroke="#666" stroke-width="1"/>`;
+                svg += `<text x="${toX(0)+10}" y="${y+4}" font-size="10" fill="#555">${i}</text>`;
+            } else {
+                svg += `<line x1="${x}" y1="${toY(0)-4}" x2="${x}" y2="${toY(0)+4}" stroke="#333" stroke-width="1.5"/>`;
+                svg += `<line x1="${toX(0)-4}" y1="${y}" x2="${toX(0)+4}" y2="${y}" stroke="#333" stroke-width="1.5"/>`;
+                svg += `<text x="${x}" y="${toY(0)-8}" text-anchor="middle" font-size="10" fill="#333">0</text>`;
+            }
+        }
+        
+        // QUADRANTES (se solicitado) - CORRIGIDO!
+        if (showQuadrants) {
+            // Q1 (+,+) → canto superior direito (y positivo fica em cima no SVG)
+            svg += `<rect x="${toX(0)}" y="${margin}" width="${toX(5)-toX(0)}" height="${toY(0)-margin}" fill="#a8d5e5" fill-opacity="0.2" stroke="#1e4a6e" stroke-width="1" stroke-dasharray="4 2"/>`;
+            svg += `<text x="${toX(2.5)}" y="${toY(2.5)}" font-size="13" font-weight="bold" fill="#1e4a6e">Q1 (+,+)</text>`;
+            
+            // Q2 (-,+) → canto superior esquerdo
+            svg += `<rect x="${margin}" y="${margin}" width="${toX(0)-margin}" height="${toY(0)-margin}" fill="#f4a261" fill-opacity="0.2" stroke="#c96f0e" stroke-width="1" stroke-dasharray="4 2"/>`;
+            svg += `<text x="${toX(-3)}" y="${toY(2.5)}" font-size="13" font-weight="bold" fill="#c96f0e">Q2 (-,+)</text>`;
+            
+            // Q3 (-,-) → canto inferior esquerdo
+            svg += `<rect x="${margin}" y="${toY(0)}" width="${toX(0)-margin}" height="${height - toY(0) - margin}" fill="#e9c46a" fill-opacity="0.2" stroke="#b68b40" stroke-width="1" stroke-dasharray="4 2"/>`;
+            svg += `<text x="${toX(-3)}" y="${toY(-2.5)}" font-size="13" font-weight="bold" fill="#b68b40">Q3 (-,-)</text>`;
+            
+            // Q4 (+,-) → canto inferior direito
+            svg += `<rect x="${toX(0)}" y="${toY(0)}" width="${toX(5)-toX(0)}" height="${height - toY(0) - margin}" fill="#2a9d8f" fill-opacity="0.2" stroke="#1e6e5c" stroke-width="1" stroke-dasharray="4 2"/>`;
+            svg += `<text x="${toX(2.5)}" y="${toY(-2.5)}" font-size="13" font-weight="bold" fill="#1e6e5c">Q4 (+,-)</text>`;
+        }
+        
+        // Pontos
+        for (let p of points) {
+            svg += `<circle cx="${toX(p.x)}" cy="${toY(p.y)}" r="5" fill="${p.color || '#e63946'}" stroke="#fff" stroke-width="1.5"/>`;
+            if (p.label) svg += `<text x="${toX(p.x)+8}" y="${toY(p.y)-5}" font-size="10" fill="#333">${p.label}</text>`;
+        }
+        
+        // Funções
+        if (drawFunction === "linear") {
+            let x1 = toX(-4), y1 = toY(-4);
+            let x2 = toX(4), y2 = toY(4);
+            svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4a90e2" stroke-width="2.5" stroke-dasharray="5 3"/>`;
+        }
+        if (drawFunction === "quadratic") {
+            for (let x = -4; x <= 4; x+=0.1) {
+                let y = x*x;
+                let xp = toX(x), yp = toY(y);
+                let x2 = toX(x+0.1), y2 = toY((x+0.1)*(x+0.1));
+                svg += `<line x1="${xp}" y1="${yp}" x2="${x2}" y2="${y2}" stroke="#e24a4a" stroke-width="2"/>`;
+            }
+        }
+        
+        svg += `</svg>`;
+        return svg;
+    }
+
+    // ==================== 24 CAPÍTULOS REVISADOS ====================
+    const CHAPTERS = [
+        { id:1, title:"🗺️ Sistema de Coordenadas no dia a dia", character:"Navegadora", avatar:"🗺️📍", speech:"Usamos coordenadas o tempo todo! Mapa do app, assentos de cinema, jogos de batalha naval!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 COORDENADAS NO COTIDIANO</div><div class="theory-content">• Mapas: latitude/longitude.<br>• Cinema: fileira (linha) e cadeira (coluna).<br>• Xadrez: letras e números.<br>• GPS: coordenadas (x,y).</div><div class="graph-container">${cartesianPlane([{x:2,y:3,label:"(2,3)"},{x:-1,y:4,label:"(-1,4)"}])}<div>Par ordenado (x,y)</div></div></div>`,
+          text:"No jogo Batalha Naval, usamos coordenadas como (C,5). Isso representa um sistema de:",
+          options:["Coordenadas polares","Coordenadas cartesianas (linha, coluna)","Coordenadas esféricas","Números aleatórios"], correct:1,
+          explanation:"✅ (C,5) representa uma linha (C) e uma coluna (5) → sistema cartesiano bidimensional." },
+        
+        { id:2, title:"📐 Plano Cartesiano Ortogonal", character:"René Descartes", avatar:"📐🧠", speech:"Criei o plano cartesiano para unir álgebra e geometria! Dois eixos perpendiculares (x e y).",
+          theory:`<div class="theory-box"><div class="theory-title">📖 PLANO CARTESIANO</div><div class="theory-content">Eixo horizontal → abscissa (x)<br>Eixo vertical → ordenada (y)<br>Ponto = (x, y).<br><strong>Quadrantes:</strong><br>• Q1: (+,+) → canto superior direito<br>• Q2: (-,+) → canto superior esquerdo<br>• Q3: (-,-) → canto inferior esquerdo<br>• Q4: (+,-) → canto inferior direito</div><div class="graph-container">${cartesianPlane([{x:2,y:3,label:"(2,3)"},{x:-3,y:2,label:"(-3,2)"}], null, true)}<div>Exemplos de pontos nos quadrantes</div></div></div>`,
+          text:"Em qual quadrante está o ponto (-4, 5)?",
+          options:["1º quadrante","2º quadrante","3º quadrante","4º quadrante"], correct:1,
+          explanation:"✅ (-4,5): x negativo, y positivo → 2º quadrante." },
+        
+        { id:3, title:"🏭 Função no Cotidiano", character:"Engenheira de Processos", avatar:"🏭⚙️", speech:"Função é uma relação que transforma entrada em saída! Ex: preço do combustível = preço por litro × litros.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FUNÇÃO NO DIA A DIA</div><div class="theory-content">• Máquina de refrigerante: escolha um botão → recebe uma lata.<br>• Imposto de renda: salário → valor a pagar.<br>• Temperatura ao longo do dia: hora → temperatura.</div><div class="formula-box">💡 Cada entrada tem UMA ÚNICA saída.</div></div>`,
+          text:"Qual situação NÃO representa uma função (uma entrada pode ter mais de uma saída)?",
+          options:["Altura de uma pessoa ao longo da idade","Nota da prova em função do número de acertos","Preço de um produto em função do mercado (flutua diariamente)","Relação entre uma pessoa e seus irmãos"], correct:3,
+          explanation:"✅ Uma pessoa pode ter vários irmãos → mesma entrada (pessoa) gera múltiplas saídas → não é função." },
+        
+        { id:4, title:"📝 Formalização de Função", character:"Professora Formal", avatar:"📝🧾", speech:"f: A → B, com a regra: cada elemento de A se relaciona com um único elemento de B.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 DEFINIÇÃO FORMAL</div><div class="theory-content">• Domínio (D): conjunto dos valores de entrada.<br>• Contradomínio (CD): conjunto onde estão as possíveis saídas.<br>• Imagem (Im): valores que são efetivamente usados.<br>• Notação: y = f(x).</div><div class="formula-box">📌 f: ℝ → ℝ, f(x) = 2x+1</div></div>`,
+          text:"Dada a função f(x) = x², qual é o valor de f(3)?",
+          options:["6","9","3","0"], correct:1,
+          explanation:"✅ f(3) = 3² = 9." },
+        
+        { id:5, title:"🎯 Imagem de x pela função f", character:"Calculadora", avatar:"🎯🔢", speech:"Imagem é o valor que a função devolve para um dado x.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 CÁLCULO DA IMAGEM</div><div class="theory-content">Se f(x)=x+5, então f(2)=7. A imagem de 2 é 7.<br>Conjunto imagem = {f(x) | x ∈ domínio}.</div><div class="formula-box">Ex: f(x)=x², domínio {1,2,3} → imagem {1,4,9}</div></div>`,
+          text:"Se f(x)=3x-2, qual é a imagem de x=4?",
+          options:["10","12","14","8"], correct:0,
+          explanation:"✅ f(4)=3·4-2=12-2=10." },
+        
+        { id:6, title:"📊 Reconhecimento de Função por Gráfico", character:"Inspetora Gráfica", avatar:"📊🔍", speech:"Teste da reta vertical: se qualquer reta vertical tocar o gráfico em mais de um ponto, não é função!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 TESTE DA RETA VERTICAL</div><div class="theory-content">Cada x deve ter apenas um y correspondente.</div><div class="graph-container">${cartesianPlane([], "linear")}<div>Reta y=x → função (cada x tem um y)</div></div><div class="graph-container"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="50" fill="none" stroke="#e24a4a" stroke-width="2"/></svg><div>Círculo → NÃO é função (uma reta vertical corta em 2 pontos)</div></div></div>`,
+          text:"Qual dos gráficos abaixo representa uma função?",
+          options:["Reta inclinada","Circunferência","Elipse vertical","Parábola deitada"], correct:0,
+          explanation:"✅ Reta inclinada: cada x tem um único y. Os outros falham no teste da reta vertical." },
+        
+        { id:7, title:"🔢 Função Real de Variável Real", character:"Mestre Real", avatar:"🔢📏", speech:"f: ℝ → ℝ, onde x e f(x) são números reais. É a maioria das funções que estudamos!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 DEFINIÇÃO</div><div class="theory-content">Domínio e contradomínio são subconjuntos de ℝ.<br>Exemplos: f(x)=x², f(x)=√x (domínio restrito), f(x)=1/x (x≠0).</div><div class="graph-container">${cartesianPlane([], "quadratic")}<div>Parábola f(x)=x² (ℝ→ℝ⁺)</div></div></div>`,
+          text:"Qual o domínio da função real f(x)=√(x-2)?",
+          options:["x ≥ 2","x > 2","x ≤ 2","x ≠ 2"], correct:0,
+          explanation:"✅ Para raiz quadrada real, o radicando deve ser ≥0 → x-2 ≥0 → x≥2." },
+        
+        { id:8, title:"🧮 Domínio Natural de uma Função", character:"Domínio", avatar:"🧮🔒", speech:"Domínio é o conjunto de todos os x que produzem imagem real.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 DOMÍNIO NATURAL</div><div class="theory-content">• Raiz índice par: radicando ≥0.<br>• Denominador: ≠0.<br>• Logaritmando: >0.</div><div class="formula-box">Ex: f(x)=1/(x-3) → D = ℝ - {3}</div></div>`,
+          text:"Qual é o domínio da função f(x)=1/(x²-4)?",
+          options:["ℝ","ℝ - {2}","ℝ - {-2,2}","ℝ - {0}"], correct:2,
+          explanation:"✅ Denominador ≠0 → x²-4≠0 → x≠2 e x≠-2." },
+        
+        { id:9, title:"🎯 Raiz (Zero) de uma Função", character:"Caçador de Raízes", avatar:"🎯🌱", speech:"Raiz (ou zero) da função é o valor de x que faz f(x)=0. É onde o gráfico corta o eixo x!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 ZERO DA FUNÇÃO</div><div class="theory-content">Resolver f(x)=0.<br>Exemplo: f(x)=2x-6 → 2x-6=0 → x=3 (raiz).</div><div class="graph-container">${cartesianPlane([{x:3,y:0,label:"(3,0)"}], "linear")}<div>Raiz da função linear</div></div></div>`,
+          text:"Qual é a raiz da função f(x)=3x+12?",
+          options:["4","-4","12","-12"], correct:1,
+          explanation:"✅ 3x+12=0 → 3x=-12 → x=-4." },
+        
+        { id:10, title:"📉 Variação do Sinal de uma Função", character:"Analista de Sinais", avatar:"📉🔴🟢", speech:"Estudar o sinal é saber onde f(x) > 0, f(x) < 0 ou f(x) = 0.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 ESTUDO DO SINAL</div><div class="theory-content">• f(x) > 0 → gráfico acima do eixo x.<br>• f(x) < 0 → abaixo do eixo x.<br>• f(x) = 0 → nas raízes.</div><div class="graph-container">${cartesianPlane([], "linear")}<div>f(x)=x: positivo para x>0, negativo para x<0.</div></div></div>`,
+          text:"Para f(x)=x-4, onde f(x) é positivo?",
+          options:["x > 4","x < 4","x = 4","x > 0"], correct:0,
+          explanation:"✅ x-4 > 0 → x > 4." },
+        
+        { id:11, title:"📊 Exercício: Identificar raiz pelo gráfico", character:"Detetive Gráfico", avatar:"📊🕵️", text:"Um gráfico corta o eixo x nos pontos x=-2 e x=5. Quais são as raízes?",
+          options:["-2 e 5","2 e -5","0 e 0","Não há raízes"], correct:0,
+          explanation:"✅ Raízes são onde y=0, ou seja, interseções com eixo x → x=-2 e x=5." },
+        
+        { id:12, title:"📈 Sinal de função afim", character:"Analista Linear", avatar:"📈➕➖", text:"Dada f(x)=2x-8, determine os intervalos de sinal positivo e negativo.",
+          options:["Positivo x>4, negativo x<4","Positivo x<4, negativo x>4","Positivo x> -4, negativo x<-4","Sempre positivo"], correct:0,
+          explanation:"✅ Raiz: 2x-8=0 → x=4. Coeficiente a=2>0 → função crescente: positiva para x>4, negativa para x<4." },
+        
+        { id:13, title:"🎢 Função quadrática e sinal", character:"Mestre da Parábola", avatar:"🎢📐", text:"Para f(x)=x²-4, onde a função é negativa?",
+          options:["x < -2 ou x > 2","-2 < x < 2","x = 2","x = -2"], correct:1,
+          explanation:"✅ Raízes: x=2 e x=-2. Parábola com concavidade para cima → negativa entre as raízes: -2 < x < 2." },
+        
+        { id:14, title:"📏 Teste da reta vertical (prática)", character:"Fiscal Gráfico", avatar:"📏✅", text:"Qual gráfico NÃO representa uma função?",
+          options:["Reta horizontal","Parábola vertical y=x²","Reta vertical x=3","Reta inclinada y=2x+1"], correct:2,
+          explanation:"✅ Reta vertical x=3: para x=3, infinitos y → não é função." },
+        
+        { id:15, title:"🔢 Cálculo de imagem múltipla", character:"Calculadora", avatar:"🔢🧮", text:"Se f(x)=2x²-1, calcule f(3) - f(1).",
+          options:["16","14","12","10"], correct:0,
+          explanation:"✅ f(3)=2·9-1=17, f(1)=2·1-1=1, diferença=16." },
+        
+        { id:16, title:"🌐 Função e domínio", character:"Domínio", avatar:"🌐🔒", text:"Qual o domínio da função f(x)=√(5-x)?",
+          options:["x ≤ 5","x ≥ 5","x < 5","x > 5"], correct:0,
+          explanation:"✅ 5-x ≥0 → x ≤ 5." },
+        
+        { id:17, title:"📊 Gráfico e raízes", character:"Analista", avatar:"📊🔍", text:"Uma função corta o eixo x em x=0 e x=3. Quantas raízes reais ela possui?",
+          options:["0","1","2","3"], correct:2,
+          explanation:"✅ Duas raízes: x=0 e x=3." },
+        
+        { id:18, title:"⚖️ Variação do sinal - função do 1º grau", character:"Sinal", avatar:"⚖️🔴", text:"Se f(x)= -3x+9, em que intervalo f(x) > 0?",
+          options:["x < 3","x > 3","x < -3","x > -3"], correct:0,
+          explanation:"✅ -3x+9>0 → -3x > -9 → x < 3 (inverte sinal ao dividir por -3)." },
+        
+        { id:19, title:"🧩 Função real: cálculo de imagem", character:"Desafiadora", avatar:"🧩🔢", text:"Dada f(x)= (x+1)/2, determine x tal que f(x)=5.",
+          options:["9","11","10","8"], correct:0,
+          explanation:"✅ (x+1)/2=5 → x+1=10 → x=9." },
+        
+        { id:20, title:"🏆 Raiz e sinal combinados", character:"Mestre", avatar:"🏆📈", text:"A função f(x)=x²-5x+6 possui raízes 2 e 3. Em qual intervalo ela é positiva?",
+          options:["x<2 ou x>3","2<x<3","x<0","x>0"], correct:0,
+          explanation:"✅ Concavidade para cima → positiva fora das raízes: x<2 ou x>3." },
+        
+        { id:21, title:"📐 Plano cartesiano - ponto médio", character:"Geômetra", avatar:"📐📍", text:"Qual é o ponto médio entre A(2,4) e B(6,8)?",
+          options:["(4,6)","(3,5)","(5,7)","(4,5)"], correct:0,
+          explanation:"✅ M = ((2+6)/2, (4+8)/2) = (4,6)." },
+        
+        { id:22, title:"🔁 Reconhecimento de função - diagrama", character:"Diagramadora", avatar:"🔁📊", text:"Considere a relação: {(1,2), (1,3), (2,4)}. Isso é uma função?",
+          options:["Sim","Não","Apenas se o domínio for ℝ","Depende do contradomínio"], correct:1,
+          explanation:"✅ O elemento 1 do domínio tem duas imagens (2 e 3) → não é função." },
+        
+        { id:23, title:"🎓 Certificado: Mestre das Funções", character:"Grande Mestre", avatar:"🎓📈", speech:"Parabéns! Você domina conceitos de função, plano cartesiano, raízes e estudo de sinal!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 SUCESSO!</div><div class="theory-content">✓ Sistema cartesiano.<br>✓ Conceito de função e teste da reta vertical.<br>✓ Domínio, imagem, raiz.<br>✓ Variação do sinal.</div><div class="formula-box">🌟 "Funções são a ponte entre a álgebra e a geometria!"</div></div>`,
+          text:"O que significa uma função ter raiz em x=2?",
+          options:["f(2)=0","f(0)=2","O gráfico passa por (0,2)","A função é crescente"], correct:0,
+          explanation:"✅ Raiz é o valor de x que anula a função: f(2)=0." },
+        
+        { id:24, title:"🔚 Desafio Final: Análise completa", character:"Supremo", avatar:"🏆📊", text:"Dada f(x)=x²-1, determine as raízes, sinal positivo e negativo.",
+          options:["Raízes -1 e 1; positiva x<-1 ou x>1; negativa -1<x<1","Raízes 0 e 1; positiva x>1","Raízes -1 e 1; sempre positiva","Raízes 1 e 2; negativa entre eles"], correct:0,
+          explanation:"✅ x²-1=0 → x=±1. Concavidade p/cima → positiva fora, negativa entre." }
+    ];
+
+    const totalQuestions = CHAPTERS.length;
+    const gameContent = document.getElementById("gameContent");
+    const scoreSpan = document.getElementById("scoreValue");
+    const currentQSpan = document.getElementById("currentQ");
+    const totalQSpan = document.getElementById("totalQ");
+
+    function updateUI() { scoreSpan.textContent = score; currentQSpan.textContent = currentIndex+1; totalQSpan.textContent = totalQuestions; }
+
+    function render() {
+        if(currentIndex >= totalQuestions) { renderResult(); return; }
+        const ch = CHAPTERS[currentIndex];
+        const letters = ["A","B","C","D"];
+        let theoryHtml = ch.theory ? ch.theory : '';
+        let optionsHtml = ch.options.map((opt,idx)=>`<div class="option-comic" data-opt-index="${idx}"><div class="option-number">${letters[idx]}</div><div>${escapeHtml(opt)}</div></div>`).join('');
+        let feedbackHtml = answered ? `<div class="feedback-comic ${userAnswer===ch.correct?'correct':'incorrect'}">${userAnswer===ch.correct?"✅✨ ACERTOU! ✨✅":"❌💔 VAMOS REVISAR! 💔❌"}<br><strong>${ch.explanation}</strong>${userAnswer!==ch.correct?`<br><br>📖 <strong>Resposta correta:</strong> ${ch.options[ch.correct]}`:''}</div>` : '';
+        const html = `<div class="comic-panel"><div class="character"><div class="character-avatar">${ch.avatar}</div><div><div class="character-name">${ch.character}</div><div class="speech-bubble">"${ch.speech}"</div></div></div>${theoryHtml}<div class="question-box">📖 <strong>${ch.title}</strong><br>${escapeHtml(ch.text)}</div><div class="options-comic">${optionsHtml}</div>${feedbackHtml}<button class="next-btn" id="nextBtn" ${!answered?'disabled':''}>▶ Próximo Capítulo ▶</button></div>`;
+        gameContent.innerHTML = html;
+        if(!answered) document.querySelectorAll(".option-comic").forEach(opt=>opt.addEventListener("click",()=>{if(!answered){const idx=parseInt(opt.dataset.optIndex); handleAnswer(idx,ch);}}));
+        document.getElementById("nextBtn")?.addEventListener("click",nextChapter);
+    }
+
+    function handleAnswer(selectedIdx,ch){ if(answered) return; answered=true; userAnswer=selectedIdx; if(selectedIdx===ch.correct) score++; updateUI(); render(); }
+    function nextChapter(){ if(!answered) return; currentIndex++; answered=false; userAnswer=null; render(); }
+    function renderResult(){
+        const percent = (score/totalQuestions)*100;
+        let msg = percent>=80?"🏆 MESTRE DAS FUNÇÕES! 🏆": percent>=60?"📚 GUARDIÃO DOS GRÁFICOS! 📚":"🌱 APRENDIZ EM EXPANSÃO! 🌱";
+        let message = percent>=80?"Excelente! Você domina plano cartesiano, conceito de função, raízes e estudo de sinal!":percent>=60?"Muito bem! Revise o teste da reta vertical e o estudo do sinal de funções quadráticas.":"Revise os capítulos sobre domínio, imagem, raiz e análise gráfica.";
+        const html = `<div class="comic-panel result-panel"><div style="font-size:3rem;">📈📊🔢</div><h2>${msg}</h2><div style="background:#2c1810;border-radius:30px;padding:10px;margin:20px 0;"><div class="score-bar" style="width:${percent}%;">${score}/${totalQuestions} acertos</div></div><p>${message}</p><button class="restart-btn" id="restartBtn">🔄 Recomeçar Estudo 🔄</button><div class="summary-box"><strong>📚 RESUMO - FUNÇÕES:</strong><br>• Plano cartesiano: (x,y), quadrantes.<br>• Função: cada x tem um único y (teste da reta vertical).<br>• Domínio, contradomínio, imagem.<br>• Raiz (zero): f(x)=0.<br>• Estudo do sinal: f(x)>0, f(x)<0, f(x)=0.<br><br>🧠 "Funções modelam o mundo: da altura do foguete ao lucro da empresa!" 🧠</div></div>`;
+        gameContent.innerHTML = html;
+        document.getElementById("restartBtn")?.addEventListener("click",()=>{ score=0; currentIndex=0; answered=false; userAnswer=null; updateUI(); render(); });
+    }
+    function escapeHtml(str){ if(!str) return ""; return str.replace(/[&<>]/g,function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+    totalQSpan.textContent = totalQuestions;
+    render();
+</script>
+</body>
+</html>

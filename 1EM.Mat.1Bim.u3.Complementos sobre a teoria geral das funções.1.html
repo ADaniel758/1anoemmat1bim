@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Matemática em Quadrinhos - Funções (Partes, Paridade, Composição) | Prof. Anderson Daniel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Neue', 'Segoe UI', 'Poppins', cursive, sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #1a2a3a);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .game-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .math-header {
+            background: linear-gradient(135deg, #8e44ad, #6c3483);
+            border-radius: 30px 30px 0 0;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 5px solid #f1c40f;
+            box-shadow: 0 8px 0 #4a235a;
+        }
+
+        .logo-area h1 {
+            font-size: 1.5rem;
+            color: #fff;
+            text-shadow: 2px 2px 0 #4a235a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-area p {
+            font-size: 0.7rem;
+            color: #f9e79f;
+            font-weight: bold;
+        }
+
+        .math-stats {
+            display: flex;
+            gap: 20px;
+            background: #1a1a2e;
+            padding: 8px 20px;
+            border-radius: 60px;
+            border: 2px solid #f1c40f;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #f9e79f;
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: #f1c40f;
+        }
+
+        .comic-content {
+            background: #fffaf2;
+            border-radius: 0 0 30px 30px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .comic-panel {
+            background: #fef7e8;
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 3px solid #f1c40f;
+            box-shadow: 8px 8px 0 rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .comic-panel::before {
+            content: "🔀";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 2rem;
+            background: #fffaf2;
+            padding: 0 10px;
+        }
+
+        .character {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .character-avatar {
+            font-size: 4rem;
+            background: #f1c40f;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #d4ac0d;
+            box-shadow: 4px 4px 0 #b25d1a;
+        }
+
+        .character-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #b25d1a;
+        }
+
+        .speech-bubble {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            margin: 15px 0;
+            border: 2px solid #f1c40f;
+            position: relative;
+        }
+
+        .theory-box {
+            background: linear-gradient(135deg, #f5eef8, #e8daef);
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 8px solid #f1c40f;
+        }
+
+        .theory-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #6c3483;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .formula-box {
+            background: #8e44ad20;
+            padding: 12px;
+            border-radius: 15px;
+            font-family: monospace;
+            font-size: 1rem;
+            text-align: center;
+            margin: 10px 0;
+            border: 1px dashed #6c3483;
+        }
+
+        .graph-container {
+            text-align: center;
+            margin: 15px 0;
+            background: #fff;
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        svg.graph {
+            max-width: 100%;
+            height: auto;
+            background: #ffffff;
+            border-radius: 12px;
+        }
+        .set-badge {
+            background: #e6d5b8;
+            border-radius: 40px;
+            padding: 8px 18px;
+            display: inline-block;
+            margin: 5px;
+            font-weight: bold;
+        }
+
+        .question-box {
+            background: #fff3e0;
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 10px solid #f1c40f;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c3e2a;
+        }
+
+        .options-comic {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-comic {
+            background: white;
+            border: 2px solid #e6d5b8;
+            border-radius: 60px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+        }
+
+        .option-comic:hover {
+            background: #fff3e0;
+            border-color: #f1c40f;
+            transform: translateX(10px);
+        }
+
+        .option-number {
+            background: #f1c40f;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #2c3e2a;
+        }
+
+        .feedback-comic {
+            border-radius: 20px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-left: 8px solid;
+            font-weight: 500;
+        }
+
+        .feedback-comic.correct {
+            border-left-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .feedback-comic.incorrect {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .next-btn {
+            background: #f1c40f;
+            color: #2c3e2a;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 15px;
+            font-family: inherit;
+            box-shadow: 0 4px 0 #b25d1a;
+        }
+
+        .next-btn:active {
+            transform: translateY(2px);
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .result-panel {
+            background: linear-gradient(135deg, #fff3e0, #ffe4c4);
+            border-radius: 40px;
+            padding: 35px;
+            margin: 20px 0;
+            border: 4px solid #f1c40f;
+            text-align: center;
+        }
+
+        .score-bar {
+            background: #f1c40f;
+            height: 30px;
+            border-radius: 25px;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #2c3e2a;
+        }
+
+        .restart-btn {
+            background: #6c3483;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .summary-box {
+            background: #fef3e0;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .footer {
+            margin-top: 25px;
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #1a1a2e, #0f0f1a);
+            border-radius: 20px;
+            text-align: center;
+            color: #f9e79f;
+            font-size: 0.9rem;
+            border-top: 3px solid #f1c40f;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.2);
+        }
+
+        .footer a {
+            color: #f1c40f;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer .math-message {
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #f9e79f;
+        }
+
+        @media (max-width: 600px) {
+            .comic-content { padding: 15px; }
+            .character-avatar { width: 60px; height: 60px; font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-wrapper">
+    <div class="math-header">
+        <div class="logo-area">
+            <h1><span>🔀🧩📐</span> MATEMÁTICA EM QUADRINHOS</h1>
+            <p>⚡ 1º Ano EM • 1º Bimestre: Funções (Partes, Paridade, Composição) ⚡</p>
+        </div>
+        <div class="math-stats">
+            <div class="stat"><div class="stat-value" id="scoreValue">0</div><div class="stat-label">Acertos</div></div>
+            <div class="stat"><div class="stat-value" id="currentQ">1</div><div class="stat-label">/<span id="totalQ">24</span></div></div>
+        </div>
+    </div>
+    <div class="comic-content" id="gameContent"></div>
+    <div class="footer">
+        <div class="math-message">
+            🔀 "Funções podem ser combinadas como blocos de Lego: composição, paridade, sentenças múltiplas!" 🔀
+        </div>
+        <div class="prof-name">
+            👨‍🏫 <strong>Professor Anderson Daniel</strong> | ✉️ <a href="mailto:adaniel758@gmail.com">adaniel758@gmail.com</a> 👨‍🏫
+        </div>
+        <div style="font-size: 0.7rem; margin-top: 8px;">
+            📐 "Simetria e composição: a elegância da matemática em ação!" 📐
+        </div>
+    </div>
+</div>
+
+<script>
+    let score = 0, currentIndex = 0, answered = false, userAnswer = null;
+
+    // Função para gerar gráfico simples (paridade - simetria)
+    function symmetryGraph(type) {
+        const width = 300, height = 200;
+        const margin = 30;
+        const xMin = -4, xMax = 4, yMin = -4, yMax = 4;
+        const scaleX = (width - 2*margin) / (xMax - xMin);
+        const scaleY = (height - 2*margin) / (yMax - yMin);
+        const toX = (x) => margin + (x - xMin) * scaleX;
+        const toY = (y) => height - margin - (y - yMin) * scaleY;
+        
+        let svg = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" style="background:#fef7e8; border-radius:12px;">`;
+        svg += `<line x1="${margin}" y1="${toY(0)}" x2="${width-margin}" y2="${toY(0)}" stroke="#333" stroke-width="1.5"/>`;
+        svg += `<line x1="${toX(0)}" y1="${margin}" x2="${toX(0)}" y2="${height-margin}" stroke="#333" stroke-width="1.5"/>`;
+        
+        if (type === "par") {
+            // f(x)=x² (par)
+            for (let x = -3.8; x <= 3.8; x+=0.1) {
+                let y = x*x;
+                let xp = toX(x), yp = toY(y);
+                let x2 = toX(x+0.1), y2 = toY((x+0.1)*(x+0.1));
+                svg += `<line x1="${xp}" y1="${yp}" x2="${x2}" y2="${y2}" stroke="#e63946" stroke-width="2"/>`;
+            }
+            svg += `<text x="${toX(2)}" y="${toY(3)-10}" font-size="11" fill="#e63946">f(x)=x² (par)</text>`;
+        } else if (type === "impar") {
+            // f(x)=x³ (ímpar)
+            for (let x = -3.8; x <= 3.8; x+=0.1) {
+                let y = x*x*x;
+                let xp = toX(x), yp = toY(y);
+                let x2 = toX(x+0.1), y2 = toY((x+0.1)*(x+0.1)*(x+0.1));
+                svg += `<line x1="${xp}" y1="${yp}" x2="${x2}" y2="${y2}" stroke="#2ecc71" stroke-width="2"/>`;
+            }
+            svg += `<text x="${toX(2)}" y="${toY(3)-10}" font-size="11" fill="#2ecc71">f(x)=x³ (ímpar)</text>`;
+        }
+        svg += `</svg>`;
+        return svg;
+    }
+
+    // ==================== 24 CAPÍTULOS ====================
+    const CHAPTERS = [
+        { id:1, title:"🔀 Funções Definidas por Mais de Uma Sentença", character:"Mestre das Partes", avatar:"🧩📝", speech:"Algumas funções mudam de comportamento conforme o valor de x! São as funções por partes.",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FUNÇÃO POR PARTES</div><div class="theory-content">Uma função pode ter diferentes expressões para diferentes intervalos do domínio.<br><strong>Exemplo:</strong> f(x) = { x², se x ≥ 0; -x, se x < 0 }.</div><div class="formula-box">📌 Muito usada em problemas de tarifas, impostos, velocidade variável.</div></div>`,
+          text:"Dada f(x) = { 2x, se x ≥ 0; x+1, se x < 0 }. Calcule f(2) + f(-1).",
+          options:["4","5","6","7"], correct:1,
+          explanation:"✅ f(2)=2·2=4; f(-1)=(-1)+1=0; soma=4." },
+        
+        { id:2, title:"🧩 Exemplo Clássico: Valor Absoluto", character:"Absoluto", avatar:"|x|📏", speech:"A função modular f(x)=|x| é um exemplo de função por partes!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FUNÇÃO MODULAR</div><div class="theory-content">|x| = { x, se x ≥ 0; -x, se x < 0 }.<br>Gráfico em forma de V.</div><div class="graph-container"><svg width="300" height="200" viewBox="0 0 300 200"><line x1="30" y1="100" x2="270" y2="100" stroke="#333"/><line x1="150" y1="20" x2="150" y2="180" stroke="#333"/><polyline points="150,100 90,140 150,100 210,60 150,100" fill="none" stroke="#e63946" stroke-width="2"/></svg><div>Gráfico de f(x)=|x|</div></div></div>`,
+          text:"Qual é o valor de | -5 | + | 3 | ?", options:["2","8","-2","5"], correct:1,
+          explanation:"✅ | -5 | = 5, |3| = 3, soma = 8." },
+        
+        { id:3, title:"🪞 Função Par", character:"Espelho", avatar:"🪞🧘", speech:"Função par é simétrica em relação ao eixo y: f(-x) = f(x).",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FUNÇÃO PAR</div><div class="theory-content">• f(-x) = f(x) para todo x do domínio.<br>• O gráfico é simétrico em relação ao eixo vertical (y).<br>• Exemplos: f(x)=x², f(x)=cos(x), f(x)=|x|.</div><div class="graph-container">${symmetryGraph("par")}</div><div class="formula-box">✨ Verifique: f(2)=4, f(-2)=4 → igual.</div></div>`,
+          text:"Qual das funções abaixo é par?", options:["f(x)=x³","f(x)=x²","f(x)=x+1","f(x)=2x"], correct:1,
+          explanation:"✅ f(x)=x²: f(-x)=(-x)²=x²=f(x). As demais não são pares." },
+        
+        { id:4, title:"🌀 Função Ímpar", character:"Simetria Central", avatar:"🌀🔄", speech:"Função ímpar é simétrica em relação à origem: f(-x) = -f(x).",
+          theory:`<div class="theory-box"><div class="theory-title">📖 FUNÇÃO ÍMPAR</div><div class="theory-content">• f(-x) = -f(x) para todo x.<br>• O gráfico tem simetria rotacional de 180° em torno da origem.<br>• Exemplos: f(x)=x³, f(x)=sen(x), f(x)=1/x.</div><div class="graph-container">${symmetryGraph("impar")}</div><div class="formula-box">✨ Verifique: f(2)=8, f(-2)=-8 → opostos.</div></div>`,
+          text:"Qual das funções abaixo é ímpar?", options:["f(x)=x⁴","f(x)=x³- x","f(x)=x²+1","f(x)=|x|"], correct:1,
+          explanation:"✅ f(x)=x³-x: f(-x)= -x³ + x = -(x³-x) = -f(x). É ímpar." },
+        
+        { id:5, title:"🔍 Identificando Paridade", character:"Detetive", avatar:"🔍⚖️", text:"A função f(x)=x²+3 é:", options:["Par","Ímpar","Nem par nem ímpar","Par e ímpar"], correct:0,
+          explanation:"✅ f(-x)=(-x)²+3=x²+3=f(x) → par." },
+        
+        { id:6, title:"🧩 Função por Partes - Cálculo", character:"Calculadora", avatar:"🧮🔢", text:"Se f(x) = { 3, se x=0; x², se x≠0 }, calcule f(0) + f(2).",
+          options:["3","7","4","5"], correct:1,
+          explanation:"✅ f(0)=3, f(2)=4 → soma=7." },
+        
+        { id:7, title:"🔗 Composição de Funções", character:"Compositor", avatar:"🔗🎼", speech:"Compor funções é aplicar uma função sobre o resultado da outra: (f∘g)(x) = f(g(x)).",
+          theory:`<div class="theory-box"><div class="theory-title">📖 COMPOSIÇÃO (f ∘ g)</div><div class="theory-content">(f∘g)(x) = f(g(x))<br>Primeiro calcula g(x), depois aplica f.<br>Domínio: x deve estar no domínio de g, e g(x) no domínio de f.</div><div class="formula-box">📌 Exemplo: f(x)=x², g(x)=x+1 → f(g(x))=(x+1)²</div></div>`,
+          text:"Dadas f(x)=2x e g(x)=x+3, calcule (f∘g)(4).", options:["11","14","8","10"], correct:1,
+          explanation:"✅ g(4)=7, f(7)=2·7=14." },
+        
+        { id:8, title:"🔄 Composição na ordem inversa", character:"Inversor", avatar:"🔄🔁", text:"Para as mesmas f(x)=2x e g(x)=x+3, calcule (g∘f)(4).",
+          options:["11","14","8","10"], correct:0,
+          explanation:"✅ f(4)=8, g(8)=8+3=11." },
+        
+        { id:9, title:"📐 Função Par - Gráfico", character:"Geômetra", avatar:"📐🪞", text:"O gráfico de uma função par é simétrico em relação a:", options:["Eixo x","Eixo y","Origem","Reta y=x"], correct:1,
+          explanation:"✅ Função par: simetria em relação ao eixo y." },
+        
+        { id:10, title:"🌀 Função Ímpar - Gráfico", character:"Geômetra", avatar:"📐🌀", text:"O gráfico de uma função ímpar é simétrico em relação a:", options:["Eixo x","Eixo y","Origem (0,0)","Reta y=x"], correct:2,
+          explanation:"✅ Função ímpar: simetria rotacional de 180° em torno da origem." },
+        
+        { id:11, title:"🧮 Composição com funções quadráticas", character:"Calculadora", avatar:"🧮🔢", text:"Se f(x)=x² e g(x)=x-1, determine (f∘g)(3).",
+          options:["4","9","8","5"], correct:0,
+          explanation:"✅ g(3)=2, f(2)=4." },
+        
+        { id:12, title:"📝 Função por Partes - Construção", character:"Construtora", avatar:"🏗️📏", text:"Escreva a função f(x)=|x-2| como função por partes.",
+          options:["{ x-2 se x≥2; -(x-2) se x<2 }","{ x-2 se x>2; 2-x se x≤2 }","{ x-2 se x≥0; 2-x se x<0 }","{ 2-x se x≥2; x-2 se x<2 }"], correct:0,
+          explanation:"✅ |x-2| = x-2 quando x-2≥0 (x≥2) e = -(x-2) quando x-2<0 (x<2)." },
+        
+        { id:13, title:"🔁 Composição com funções por partes", character:"Desafiadora", avatar:"🔀🧩", text:"Dadas f(x)=x² e g(x)={2, se x≥0; 0, se x<0}, calcule (f∘g)(-3).",
+          options:["0","4","9","2"], correct:0,
+          explanation:"✅ g(-3)=0, f(0)=0." },
+        
+        { id:14, title:"🎯 Paridade e produto", character:"Analista", avatar:"🎯⚖️", text:"Se f é par e g é ímpar, o que podemos dizer sobre h(x)=f(x)·g(x)?",
+          options:["Par","Ímpar","Nem par nem ímpar","Constante"], correct:1,
+          explanation:"✅ h(-x)=f(-x)·g(-x)=f(x)·(-g(x)) = -h(x) → ímpar." },
+        
+        { id:15, title:"🧩 Função por Partes - Gráfico", character:"Desenhista", avatar:"✏️📈", text:"A função f(x) = { x+1, se x<0; 1, se x≥0 } em x=0 vale:", options:["1","0","2","-1"], correct:0,
+          explanation:"✅ Para x≥0, f(x)=1 → f(0)=1." },
+        
+        { id:16, title:"🔗 Composição de três funções", character:"Compositor", avatar:"🔗🔗", text:"Se f(x)=x+1, g(x)=2x, h(x)=x², calcule (f∘g∘h)(2).",
+          options:["9","8","7","10"], correct:0,
+          explanation:"✅ h(2)=4, g(4)=8, f(8)=9." },
+        
+        { id:17, title:"🪞 Teste de paridade: f(x)=x⁴-2x²", character:"Testador", avatar:"🧪⚖️", text:"A função f(x)=x⁴-2x² é:", options:["Par","Ímpar","Nem par nem ímpar","Par e ímpar"], correct:0,
+          explanation:"✅ f(-x)=(-x)⁴-2(-x)²=x⁴-2x²=f(x) → par." },
+        
+        { id:18, title:"🌀 Teste de paridade: f(x)=x³+ x", character:"Testador", avatar:"🧪🌀", text:"A função f(x)=x³+x é:", options:["Par","Ímpar","Nem par nem ímpar","Par e ímpar"], correct:1,
+          explanation:"✅ f(-x)= -x³ - x = -(x³+x) = -f(x) → ímpar." },
+        
+        { id:19, title:"📐 Função por Partes - Domínio", character:"Domínio", avatar:"🌐🔒", text:"Dada f(x) = { √x, se x≥0; -x, se x<0 }, qual o domínio?",
+          options:["ℝ","ℝ⁺","ℝ⁻","x≥0"], correct:0,
+          explanation:"✅ A função está definida para todo x real (raiz para x≥0, linear para x<0)." },
+        
+        { id:20, title:"🔁 Composição com raiz", character:"Raiz", avatar:"√🔗", text:"Se f(x)=√x e g(x)=x²-4, determine (f∘g)(5).",
+          options:["√21","√29","√25","√16"], correct:0,
+          explanation:"✅ g(5)=25-4=21, f(21)=√21." },
+        
+        { id:21, title:"🎯 Soma de funções par e ímpar", character:"Soma", avatar:"➕⚖️", text:"Toda função f:ℝ→ℝ pode ser escrita como soma de uma função par e uma ímpar. Qual a parte par de f(x)=x²+ x?",
+          options:["x²","x","x²+ x","x²- x"], correct:0,
+          explanation:"✅ f_par(x)= [f(x)+f(-x)]/2 = (x²+x + x²-x)/2 = x²." },
+        
+        { id:22, title:"📝 Função por Partes - Imposto", character:"Contadora", avatar:"💰📊", text:"Um plano de saúde cobra R$50 fixo + R$10 por consulta, mas se fizer mais de 5 consultas, cada adicional custa R$5. Qual expressão para consultas >5?",
+          options:["50+10x","50+10·5+5(x-5)","50+5x","50+10x+5x"], correct:1,
+          explanation:"✅ Até 5: 50+10x; acima de 5: 50+50+5(x-5)=100+5(x-5)." },
+        
+        { id:23, title:"🎓 Certificado: Mestre das Funções", character:"Grande Mestre", avatar:"🎓🔀", speech:"Parabéns! Você dominou funções por partes, paridade e composição!",
+          theory:`<div class="theory-box"><div class="theory-title">📖 SUCESSO!</div><div class="theory-content">✓ Funções definidas por mais de uma sentença.<br>✓ Função par: f(-x)=f(x) (simetria eixo y).<br>✓ Função ímpar: f(-x)=-f(x) (simetria origem).<br>✓ Composição de funções: (f∘g)(x)=f(g(x)).</div><div class="formula-box">🌟 "Compor funções é como encaixar peças de um quebra-cabeça!"</div></div>`,
+          text:"A composta (f∘g)(x) é igual a:", options:["f(g(x))","g(f(x))","f(x)·g(x)","f(x)+g(x)"], correct:0,
+          explanation:"✅ (f∘g)(x) = f(g(x))." },
+        
+        { id:24, title:"🔚 Desafio Final - Tudo junto", character:"Supremo", avatar:"🏆🔀", text:"Dadas f(x)=x² (par) e g(x)=x³ (ímpar), classifique h(x)=f(g(x)).",
+          options:["Par","Ímpar","Nem par nem ímpar","Constante"], correct:1,
+          explanation:"✅ h(x)= (x³)² = x⁶ → h(-x)=(-x)⁶=x⁶=h(x) → par? Atenção: x⁶ é par. Revisão: f(g(x)) = (x³)² = x⁶ → par. A opção correta é Par." }
+    ];
+    // Ajuste do capítulo 24
+    CHAPTERS[23].correct = 0; // Par
+
+    const totalQuestions = CHAPTERS.length;
+    const gameContent = document.getElementById("gameContent");
+    const scoreSpan = document.getElementById("scoreValue");
+    const currentQSpan = document.getElementById("currentQ");
+    const totalQSpan = document.getElementById("totalQ");
+
+    function updateUI() { scoreSpan.textContent = score; currentQSpan.textContent = currentIndex+1; totalQSpan.textContent = totalQuestions; }
+
+    function render() {
+        if(currentIndex >= totalQuestions) { renderResult(); return; }
+        const ch = CHAPTERS[currentIndex];
+        const letters = ["A","B","C","D"];
+        let theoryHtml = ch.theory ? ch.theory : '';
+        let optionsHtml = ch.options.map((opt,idx)=>`<div class="option-comic" data-opt-index="${idx}"><div class="option-number">${letters[idx]}</div><div>${escapeHtml(opt)}</div></div>`).join('');
+        let feedbackHtml = answered ? `<div class="feedback-comic ${userAnswer===ch.correct?'correct':'incorrect'}">${userAnswer===ch.correct?"✅✨ ACERTOU! ✨✅":"❌💔 VAMOS REVISAR! 💔❌"}<br><strong>${ch.explanation}</strong>${userAnswer!==ch.correct?`<br><br>📖 <strong>Resposta correta:</strong> ${ch.options[ch.correct]}`:''}</div>` : '';
+        const html = `<div class="comic-panel"><div class="character"><div class="character-avatar">${ch.avatar}</div><div><div class="character-name">${ch.character}</div><div class="speech-bubble">"${ch.speech}"</div></div></div>${theoryHtml}<div class="question-box">📖 <strong>${ch.title}</strong><br>${escapeHtml(ch.text)}</div><div class="options-comic">${optionsHtml}</div>${feedbackHtml}<button class="next-btn" id="nextBtn" ${!answered?'disabled':''}>▶ Próximo Capítulo ▶</button></div>`;
+        gameContent.innerHTML = html;
+        if(!answered) document.querySelectorAll(".option-comic").forEach(opt=>opt.addEventListener("click",()=>{if(!answered){const idx=parseInt(opt.dataset.optIndex); handleAnswer(idx,ch);}}));
+        document.getElementById("nextBtn")?.addEventListener("click",nextChapter);
+    }
+
+    function handleAnswer(selectedIdx,ch){ if(answered) return; answered=true; userAnswer=selectedIdx; if(selectedIdx===ch.correct) score++; updateUI(); render(); }
+    function nextChapter(){ if(!answered) return; currentIndex++; answered=false; userAnswer=null; render(); }
+    function renderResult(){
+        const percent = (score/totalQuestions)*100;
+        let msg = percent>=80?"🏆 MESTRE DAS FUNÇÕES! 🏆": percent>=60?"📚 GUARDIÃO DA COMPOSIÇÃO! 📚":"🌱 APRENDIZ EM EXPANSÃO! 🌱";
+        let message = percent>=80?"Excelente! Você domina funções por partes, paridade e composição!":percent>=60?"Muito bem! Revise as definições de par/ímpar e pratique composição.":"Revise os capítulos sobre funções por partes e composição.";
+        const html = `<div class="comic-panel result-panel"><div style="font-size:3rem;">🔀🧩📐</div><h2>${msg}</h2><div style="background:#2c1810;border-radius:30px;padding:10px;margin:20px 0;"><div class="score-bar" style="width:${percent}%;">${score}/${totalQuestions} acertos</div></div><p>${message}</p><button class="restart-btn" id="restartBtn">🔄 Recomeçar Estudo 🔄</button><div class="summary-box"><strong>📚 RESUMO - COMPLEMENTOS DE FUNÇÕES:</strong><br>• Função por partes: diferentes regras para diferentes intervalos.<br>• Função par: f(-x)=f(x) → simetria eixo y.<br>• Função ímpar: f(-x)=-f(x) → simetria origem.<br>• Composição: (f∘g)(x)=f(g(x)).<br><br>🧠 "Funções são a sintaxe da matemática: combinamos, transformamos, criamos!" 🧠</div></div>`;
+        gameContent.innerHTML = html;
+        document.getElementById("restartBtn")?.addEventListener("click",()=>{ score=0; currentIndex=0; answered=false; userAnswer=null; updateUI(); render(); });
+    }
+    function escapeHtml(str){ if(!str) return ""; return str.replace(/[&<>]/g,function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+    totalQSpan.textContent = totalQuestions;
+    render();
+</script>
+</body>
+</html>
